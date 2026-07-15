@@ -13,6 +13,7 @@
 #include "mvc/Entity.h"
 #include "mvc/InMemoryRepository.h"
 #include "mvc/Menu.h"
+#include "mvc/PagedList.h"
 #include "mvc/Repository.h"
 #include "mvc/ScriptedConsoleIO.h"
 #include "mvc/View.h"

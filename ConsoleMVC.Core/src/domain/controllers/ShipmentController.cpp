@@ -1,8 +1,10 @@
 ﻿#include "domain/controllers/ShipmentController.h"
 
+#include "domain/UiConstants.h"
 #include "domain/views/OrderListView.h"
 #include "mvc/Color.h"
 #include "mvc/Command.h"
+#include "mvc/PagedList.h"
 
 namespace domain::controllers {
 
@@ -34,7 +36,8 @@ std::string ShipmentController::GetTitle() const {
 mvc::Menu ShipmentController::BuildMenu() {
     mvc::Menu menu(GetTitle());
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
-        "1", "출고 가능 주문 목록 (CONFIRMED)", [this](mvc::IConsoleIO& io) { return ListShippable(io); }));
+        "1", "출고 가능 주문 목록 (CONFIRMED)", [this](mvc::IConsoleIO& io) { return ListShippable(io); },
+        /*requiresPause=*/false));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
         "2", "출고 처리", [this](mvc::IConsoleIO& io) { return Ship(io); }));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
@@ -43,8 +46,9 @@ mvc::Menu ShipmentController::BuildMenu() {
 }
 
 bool ShipmentController::ListShippable(mvc::IConsoleIO& io) {
-    domain::views::OrderListView view;
-    view.Render(io, BuildConfirmedRows(sampleRepository_, orderRepository_));
+    auto rows = BuildConfirmedRows(sampleRepository_, orderRepository_);
+    mvc::ShowPagedList<domain::views::OrderRow>(io, "출고 가능 주문 목록 (CONFIRMED)", rows, kTablePageSize,
+                                                &domain::views::RenderOrderRow);
     return true;
 }
 

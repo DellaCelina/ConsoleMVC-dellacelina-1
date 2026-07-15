@@ -9,6 +9,7 @@
 #include "domain/ProductionLine.h"
 #include "domain/Repositories.h"
 #include "domain/Sample.h"
+#include "domain/UiConstants.h"
 
 #include "domain/controllers/ApprovalController.h"
 #include "domain/controllers/MonitoringController.h"

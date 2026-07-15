@@ -1,8 +1,10 @@
 ﻿#include "domain/controllers/ApprovalController.h"
 
+#include "domain/UiConstants.h"
 #include "domain/views/OrderListView.h"
 #include "mvc/Color.h"
 #include "mvc/Command.h"
+#include "mvc/PagedList.h"
 
 namespace domain::controllers {
 
@@ -34,7 +36,8 @@ std::string ApprovalController::GetTitle() const {
 mvc::Menu ApprovalController::BuildMenu() {
     mvc::Menu menu(GetTitle());
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
-        "1", "접수된 주문 목록 (RESERVED)", [this](mvc::IConsoleIO& io) { return ListReserved(io); }));
+        "1", "접수된 주문 목록 (RESERVED)", [this](mvc::IConsoleIO& io) { return ListReserved(io); },
+        /*requiresPause=*/false));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
         "2", "주문 승인", [this](mvc::IConsoleIO& io) { return Approve(io); }));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
@@ -45,8 +48,9 @@ mvc::Menu ApprovalController::BuildMenu() {
 }
 
 bool ApprovalController::ListReserved(mvc::IConsoleIO& io) {
-    domain::views::OrderListView view;
-    view.Render(io, BuildReservedRows(sampleRepository_, orderRepository_));
+    auto rows = BuildReservedRows(sampleRepository_, orderRepository_);
+    mvc::ShowPagedList<domain::views::OrderRow>(io, "접수된 주문 목록 (RESERVED)", rows, kTablePageSize,
+                                                &domain::views::RenderOrderRow);
     return true;
 }
 

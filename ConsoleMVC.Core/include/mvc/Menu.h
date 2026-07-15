@@ -32,6 +32,13 @@ public:
     // Text shown by the automatic "press enter to continue" pause (see
     // ICommand::RequiresPause).
     static void SetContinuePrompt(std::string prompt);
+    static const std::string& GetContinuePrompt();
+
+    // Repaints just the persistent header (see SetHeaderRenderer), with no
+    // title/menu of its own. Exposed so components that redraw mid-Execute
+    // -- e.g. a paginated table flipping pages -- can keep the same
+    // "webpage header" look without depending on a specific Menu instance.
+    static void RenderHeader(IConsoleIO& io);
 
     void AddCommand(std::shared_ptr<ICommand> command);
     void Run(IConsoleIO& io);
@@ -41,7 +48,6 @@ private:
     std::vector<std::shared_ptr<ICommand>> commands_;
 
     void RenderScreen(IConsoleIO& io) const;
-    void RenderHeader(IConsoleIO& io) const;
 };
 
 } // namespace mvc

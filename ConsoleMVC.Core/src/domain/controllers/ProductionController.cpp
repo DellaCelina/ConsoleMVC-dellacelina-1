@@ -1,8 +1,10 @@
 ﻿#include "domain/controllers/ProductionController.h"
 
+#include "domain/UiConstants.h"
 #include "domain/views/ProductionLineView.h"
 #include "mvc/Color.h"
 #include "mvc/Command.h"
+#include "mvc/PagedList.h"
 
 namespace domain::controllers {
 
@@ -15,7 +17,8 @@ std::string ProductionController::GetTitle() const {
 mvc::Menu ProductionController::BuildMenu() {
     mvc::Menu menu(GetTitle());
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
-        "1", "생산 현황 조회", [this](mvc::IConsoleIO& io) { return ShowStatus(io); }));
+        "1", "생산 현황 조회", [this](mvc::IConsoleIO& io) { return ShowStatus(io); },
+        /*requiresPause=*/false));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
         "2", "현재 작업 생산 완료 처리", [this](mvc::IConsoleIO& io) { return CompleteCurrent(io); }));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
@@ -24,12 +27,17 @@ mvc::Menu ProductionController::BuildMenu() {
 }
 
 bool ProductionController::ShowStatus(mvc::IConsoleIO& io) {
-    domain::views::ProductionLineViewModel model;
-    model.active = productionLine_.GetActiveJob();
-    model.queued = productionLine_.GetQueuedJobs();
+    auto active = productionLine_.GetActiveJob();
 
-    domain::views::ProductionLineView view;
-    view.Render(io, model);
+    std::vector<domain::views::QueuedJobRow> queued;
+    std::size_t index = 1;
+    for (const auto& job : productionLine_.GetQueuedJobs()) {
+        queued.push_back({index++, job});
+    }
+
+    mvc::ShowPagedList<domain::views::QueuedJobRow>(
+        io, "생산 라인 - 대기 중인 생산 큐 (FIFO)", queued, kTablePageSize, &domain::views::RenderQueuedJobRow,
+        [&active](mvc::IConsoleIO& out) { domain::views::RenderActiveJob(out, active); });
     return true;
 }
 

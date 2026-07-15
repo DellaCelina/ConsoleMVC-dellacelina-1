@@ -1,8 +1,10 @@
 ﻿#include "domain/controllers/SampleController.h"
 
+#include "domain/UiConstants.h"
 #include "domain/views/SampleListView.h"
 #include "mvc/Color.h"
 #include "mvc/Command.h"
+#include "mvc/PagedList.h"
 
 #include <algorithm>
 #include <cctype>
@@ -36,9 +38,11 @@ mvc::Menu SampleController::BuildMenu() {
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
         "1", "시료 등록", [this](mvc::IConsoleIO& io) { return Register(io); }));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
-        "2", "시료 조회", [this](mvc::IConsoleIO& io) { return ListAll(io); }));
+        "2", "시료 조회", [this](mvc::IConsoleIO& io) { return ListAll(io); },
+        /*requiresPause=*/false));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
-        "3", "시료 검색", [this](mvc::IConsoleIO& io) { return SearchByName(io); }));
+        "3", "시료 검색", [this](mvc::IConsoleIO& io) { return SearchByName(io); },
+        /*requiresPause=*/false));
     menu.AddCommand(std::make_shared<mvc::FunctionCommand>(
         "0", "뒤로", [](mvc::IConsoleIO&) { return false; }));
     return menu;
@@ -82,8 +86,9 @@ bool SampleController::Register(mvc::IConsoleIO& io) {
 }
 
 bool SampleController::ListAll(mvc::IConsoleIO& io) {
-    domain::views::SampleListView view;
-    view.Render(io, sampleRepository_.GetAll());
+    auto samples = sampleRepository_.GetAll();
+    mvc::ShowPagedList<Sample>(io, "등록 시료 목록 (총 " + std::to_string(samples.size()) + "종)", samples,
+                               kTablePageSize, &domain::views::RenderSampleRow);
     return true;
 }
 
@@ -97,8 +102,8 @@ bool SampleController::SearchByName(mvc::IConsoleIO& io) {
         return ToLower(sample.GetName()).find(needle) != std::string::npos;
     });
 
-    domain::views::SampleListView view;
-    view.Render(io, matches);
+    mvc::ShowPagedList<Sample>(io, "\"" + keyword + "\" 검색 결과 (" + std::to_string(matches.size()) + "건)",
+                               matches, kTablePageSize, &domain::views::RenderSampleRow);
     return true;
 }
 

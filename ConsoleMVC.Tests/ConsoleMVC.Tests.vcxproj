@@ -140,6 +140,7 @@
     <ClCompile Include="tests\unit\AsciiArtTests.cpp" />
     <ClCompile Include="tests\unit\MvcFrameworkTests.cpp" />
     <ClCompile Include="tests\unit\OrderServiceTests.cpp" />
+    <ClCompile Include="tests\unit\PagedListTests.cpp" />
     <ClCompile Include="tests\unit\ProductionLineTests.cpp" />
     <ClCompile Include="tests\unit\RepositoryTests.cpp" />
     <ClCompile Include="tests\demo\DemoScenarioTests.cpp" />

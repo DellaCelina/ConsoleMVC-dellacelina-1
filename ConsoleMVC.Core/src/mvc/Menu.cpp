@@ -26,15 +26,19 @@ void Menu::SetContinuePrompt(std::string prompt) {
     ContinuePromptSlot() = std::move(prompt);
 }
 
-void Menu::AddCommand(std::shared_ptr<ICommand> command) {
-    commands_.push_back(std::move(command));
+const std::string& Menu::GetContinuePrompt() {
+    return ContinuePromptSlot();
 }
 
-void Menu::RenderHeader(IConsoleIO& io) const {
+void Menu::RenderHeader(IConsoleIO& io) {
     const auto& renderer = HeaderRendererSlot();
     if (renderer) {
         renderer(io);
     }
+}
+
+void Menu::AddCommand(std::shared_ptr<ICommand> command) {
+    commands_.push_back(std::move(command));
 }
 
 void Menu::RenderScreen(IConsoleIO& io) const {

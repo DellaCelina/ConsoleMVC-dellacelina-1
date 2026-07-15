@@ -127,6 +127,7 @@
     <ClInclude Include="include\domain\ProductionLine.h" />
     <ClInclude Include="include\domain\Repositories.h" />
     <ClInclude Include="include\domain\Sample.h" />
+    <ClInclude Include="include\domain\UiConstants.h" />
     <ClInclude Include="include\domain\controllers\ApprovalController.h" />
     <ClInclude Include="include\domain\controllers\MonitoringController.h" />
     <ClInclude Include="include\domain\controllers\OrderController.h" />
@@ -147,6 +148,7 @@
     <ClInclude Include="include\mvc\InMemoryRepository.h" />
     <ClInclude Include="include\mvc\Menu.h" />
     <ClInclude Include="include\mvc\Mvc.h" />
+    <ClInclude Include="include\mvc\PagedList.h" />
     <ClInclude Include="include\mvc\Repository.h" />
     <ClInclude Include="include\mvc\ScriptedConsoleIO.h" />
     <ClInclude Include="include\mvc\View.h" />

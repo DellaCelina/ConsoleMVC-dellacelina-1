@@ -2,54 +2,46 @@
 
 #include "domain/ProductionLine.h"
 #include "mvc/Color.h"
-#include "mvc/View.h"
+#include "mvc/ConsoleIO.h"
 
 #include <optional>
 #include <sstream>
-#include <vector>
+#include <string>
 
 namespace domain::views {
 
-struct ProductionLineViewModel {
-    std::optional<ProductionJob> active;
-    std::vector<ProductionJob> queued; // FIFO order, excludes active
+inline std::string FormatProductionJob(const ProductionJob& job) {
+    std::ostringstream oss;
+    oss << job.orderId << "  " << job.sampleName << "  | 부족분 " << job.shortfall << "ea"
+        << "  | 실생산량 " << job.actualQuantity << "ea"
+        << "  | 예상 소요 " << job.durationMinutes << "min";
+    return oss.str();
+}
+
+// Renders "[현재 생산 중]": at most one job (the line only ever runs one at
+// a time), so this is always shown in full above the (potentially long,
+// paginated) queue table.
+inline void RenderActiveJob(mvc::IConsoleIO& io, const std::optional<ProductionJob>& active) {
+    mvc::WriteColoredLine(io, mvc::Color::BrightCyan, "[현재 생산 중]");
+    if (!active.has_value()) {
+        io.WriteLine("  (생산 중인 작업이 없습니다)");
+        return;
+    }
+    io.SetColor(mvc::Color::BrightBlue);
+    io.WriteLine("  " + FormatProductionJob(*active));
+    io.ResetColor();
+}
+
+// One row of the paginated "[대기 중인 생산 큐 (FIFO)]" table; see
+// mvc::ShowPagedList. `index` is the 1-based FIFO position, precomputed by
+// the caller so it stays correct across pages.
+struct QueuedJobRow {
+    std::size_t index;
+    ProductionJob job;
 };
 
-// Renders "생산 라인": the job currently occupying the (single) line and
-// the FIFO queue of jobs waiting behind it.
-class ProductionLineView final : public mvc::IView<ProductionLineViewModel> {
-public:
-    void Render(mvc::IConsoleIO& io, const ProductionLineViewModel& model) override {
-        mvc::WriteColoredLine(io, mvc::Color::BrightCyan, "[현재 생산 중]");
-        if (!model.active.has_value()) {
-            io.WriteLine("  (생산 중인 작업이 없습니다)");
-        } else {
-            io.SetColor(mvc::Color::BrightBlue);
-            io.WriteLine("  " + FormatJob(*model.active));
-            io.ResetColor();
-        }
-
-        io.WriteLine("");
-        mvc::WriteColoredLine(io, mvc::Color::BrightCyan, "[대기 중인 생산 큐 (FIFO)]");
-        if (model.queued.empty()) {
-            io.WriteLine("  (대기 중인 작업이 없습니다)");
-            return;
-        }
-        int order = 1;
-        for (const auto& job : model.queued) {
-            io.WriteLine("  " + std::to_string(order++) + ". " + FormatJob(job));
-        }
-    }
-
-private:
-    static std::string FormatJob(const ProductionJob& job) {
-        std::ostringstream oss;
-        oss << job.orderId << "  " << job.sampleName
-            << "  | 부족분 " << job.shortfall << "ea"
-            << "  | 실생산량 " << job.actualQuantity << "ea"
-            << "  | 예상 소요 " << job.durationMinutes << "min";
-        return oss.str();
-    }
-};
+inline void RenderQueuedJobRow(mvc::IConsoleIO& io, const QueuedJobRow& row) {
+    io.WriteLine("  " + std::to_string(row.index) + ". " + FormatProductionJob(row.job));
+}
 
 } // namespace domain::views

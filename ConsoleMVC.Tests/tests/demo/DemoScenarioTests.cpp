@@ -114,4 +114,25 @@ TEST_F(DemoScenarioTest, RejectedOrderNeverReachesShipmentAndIsExcludedFromMonit
     EXPECT_EQ(total, 0); // the only order is REJECTED, excluded everywhere
 }
 
+TEST_F(DemoScenarioTest, SampleListPaginatesAndSupportsNextPreviousNavigation) {
+    // kTablePageSize is 5; register enough samples to need 2 pages (S-003
+    // from SetUp + 5 more = 6 samples -> pages of 5/1).
+    for (int i = 1; i <= 5; ++i) {
+        sampleRepository.Add(Sample("S-EXTRA-" + std::to_string(i), "추가 시료 " + std::to_string(i), 1.0, 1.0, 10));
+    }
+
+    mvc::ScriptedConsoleIO io({
+        // [1] 시료 관리 -> [2] 시료 조회 -> n(2페이지) -> p(1페이지로) -> 아무 키(닫기) -> 뒤로 -> 종료
+        "1", "2", "n", "p", "", "0",
+        "0",
+    });
+
+    app.Run(io);
+
+    const std::string output = io.Output();
+    EXPECT_NE(output.find("페이지 1 / 2"), std::string::npos);
+    EXPECT_NE(output.find("페이지 2 / 2"), std::string::npos);
+    EXPECT_NE(output.find("총 6종"), std::string::npos);
+}
+
 } // namespace
