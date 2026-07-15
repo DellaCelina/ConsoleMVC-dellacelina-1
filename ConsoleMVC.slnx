@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ConsoleMVC.Core/ConsoleMVC.Core.vcxproj" />
+  <Project Path="ConsoleMVC/ConsoleMVC.vcxproj" />
+  <Project Path="ConsoleMVC.Tests/ConsoleMVC.Tests.vcxproj" />
+</Solution>
