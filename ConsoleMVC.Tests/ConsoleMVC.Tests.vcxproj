@@ -137,6 +137,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\packages\gmock.1.11.0\lib\native\src\gmock\src\gmock_main.cc" />
+    <ClCompile Include="tests\unit\AsciiArtTests.cpp" />
     <ClCompile Include="tests\unit\MvcFrameworkTests.cpp" />
     <ClCompile Include="tests\unit\OrderServiceTests.cpp" />
     <ClCompile Include="tests\unit\ProductionLineTests.cpp" />

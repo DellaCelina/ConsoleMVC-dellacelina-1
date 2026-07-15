@@ -24,7 +24,7 @@ int main() {
         sampleRepository, orderRepository, orderService);
 
     // Application (root View/Controller composition)
-    mvc::ConsoleApplication app("반도체 시료 생산주문관리 시스템");
+    mvc::ConsoleApplication app("S-SEMI", "반도체 시료 생산주문관리 시스템");
     app.RegisterController("1", sampleController);
     app.RegisterController("2", orderController);
     app.RegisterController("3", approvalController);

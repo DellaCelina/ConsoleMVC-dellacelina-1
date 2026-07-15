@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "domain/ProductionLine.h"
+#include "mvc/Color.h"
 #include "mvc/View.h"
 
 #include <optional>
@@ -19,15 +20,17 @@ struct ProductionLineViewModel {
 class ProductionLineView final : public mvc::IView<ProductionLineViewModel> {
 public:
     void Render(mvc::IConsoleIO& io, const ProductionLineViewModel& model) override {
-        io.WriteLine("[현재 생산 중]");
+        mvc::WriteColoredLine(io, mvc::Color::BrightCyan, "[현재 생산 중]");
         if (!model.active.has_value()) {
             io.WriteLine("  (생산 중인 작업이 없습니다)");
         } else {
-            io.WriteLine(FormatJob(*model.active));
+            io.SetColor(mvc::Color::BrightBlue);
+            io.WriteLine("  " + FormatJob(*model.active));
+            io.ResetColor();
         }
 
         io.WriteLine("");
-        io.WriteLine("[대기 중인 생산 큐 (FIFO)]");
+        mvc::WriteColoredLine(io, mvc::Color::BrightCyan, "[대기 중인 생산 큐 (FIFO)]");
         if (model.queued.empty()) {
             io.WriteLine("  (대기 중인 작업이 없습니다)");
             return;

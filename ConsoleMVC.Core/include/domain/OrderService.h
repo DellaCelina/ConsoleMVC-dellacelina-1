@@ -2,6 +2,7 @@
 
 #include "domain/ProductionLine.h"
 #include "domain/Repositories.h"
+#include "mvc/Color.h"
 
 #include <map>
 #include <string>
@@ -23,6 +24,7 @@ enum class InventoryLevel {
 };
 
 std::string ToString(InventoryLevel level);
+mvc::Color ToColor(InventoryLevel level);
 
 // Business logic (the "M" side beyond plain CRUD): order placement,
 // approval/rejection, production hand-off and shipment, plus the read-model

@@ -1,6 +1,7 @@
 ﻿#include "domain/controllers/ProductionController.h"
 
 #include "domain/views/ProductionLineView.h"
+#include "mvc/Color.h"
 #include "mvc/Command.h"
 
 namespace domain::controllers {
@@ -35,12 +36,13 @@ bool ProductionController::ShowStatus(mvc::IConsoleIO& io) {
 bool ProductionController::CompleteCurrent(mvc::IConsoleIO& io) {
     auto job = productionLine_.ProcessNext();
     if (!job.has_value()) {
-        io.WriteLine("현재 생산 중인 작업이 없습니다.");
+        mvc::WriteColoredLine(io, mvc::Color::BrightYellow, "현재 생산 중인 작업이 없습니다.");
         return true;
     }
 
-    io.WriteLine("생산 완료: " + job->orderId + " (" + job->sampleName + ") 실생산량 " +
-                 std::to_string(job->actualQuantity) + "ea -> 주문 상태 CONFIRMED");
+    mvc::WriteColoredLine(io, mvc::Color::BrightGreen,
+                          "생산 완료: " + job->orderId + " (" + job->sampleName + ") 실생산량 " +
+                              std::to_string(job->actualQuantity) + "ea -> 주문 상태 CONFIRMED");
     return true;
 }
 

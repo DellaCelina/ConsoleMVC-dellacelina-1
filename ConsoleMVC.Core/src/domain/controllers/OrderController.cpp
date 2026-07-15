@@ -1,5 +1,6 @@
 ﻿#include "domain/controllers/OrderController.h"
 
+#include "mvc/Color.h"
 #include "mvc/Command.h"
 
 namespace domain::controllers {
@@ -26,7 +27,7 @@ bool OrderController::PlaceOrder(mvc::IConsoleIO& io) {
     if (!io.ReadLine(sampleId)) return false;
 
     if (!sampleRepository_.FindById(sampleId).has_value()) {
-        io.WriteLine("등록되지 않은 시료 ID입니다: " + sampleId);
+        mvc::WriteColoredLine(io, mvc::Color::Red, "등록되지 않은 시료 ID입니다: " + sampleId);
         return true;
     }
 
@@ -49,10 +50,14 @@ bool OrderController::PlaceOrder(mvc::IConsoleIO& io) {
     Order created;
     auto result = orderService_.PlaceOrder(sampleId, customerName, quantity, &created);
     if (result.success) {
-        io.WriteLine(result.message);
-        io.WriteLine("현재 상태 : " + domain::ToString(created.GetStatus()));
+        mvc::WriteColoredLine(io, mvc::Color::BrightGreen, result.message);
+        io.Write("현재 상태 : ");
+        io.SetColor(domain::ToColor(created.GetStatus()));
+        io.Write(domain::ToString(created.GetStatus()));
+        io.ResetColor();
+        io.WriteLine("");
     } else {
-        io.WriteLine("오류: " + result.message);
+        mvc::WriteColoredLine(io, mvc::Color::Red, "오류: " + result.message);
     }
     return true;
 }

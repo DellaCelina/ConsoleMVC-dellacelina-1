@@ -2,6 +2,7 @@
 
 #include "domain/Order.h"
 #include "domain/OrderStatus.h"
+#include "mvc/Color.h"
 #include "mvc/View.h"
 
 #include <sstream>
@@ -28,10 +29,14 @@ public:
         for (const auto& row : rows) {
             std::ostringstream oss;
             oss << "  " << row.order.GetId() << "  " << row.order.GetCustomerName()
-                << "  | " << row.sampleName
-                << "  | " << row.order.GetQuantity() << "ea"
-                << "  | " << domain::ToString(row.order.GetStatus());
-            io.WriteLine(oss.str());
+                << "  | " << row.sampleName << "  | " << row.order.GetQuantity() << "ea"
+                << "  | ";
+            io.Write(oss.str());
+
+            io.SetColor(domain::ToColor(row.order.GetStatus()));
+            io.Write(domain::ToString(row.order.GetStatus()));
+            io.ResetColor();
+            io.WriteLine("");
         }
     }
 };

@@ -1,6 +1,7 @@
 ﻿#include "domain/controllers/SampleController.h"
 
 #include "domain/views/SampleListView.h"
+#include "mvc/Color.h"
 #include "mvc/Command.h"
 
 #include <algorithm>
@@ -68,7 +69,7 @@ bool SampleController::Register(mvc::IConsoleIO& io) {
         yieldRate = std::stod(yieldInput);
         stock = std::stoi(stockInput);
     } catch (const std::exception&) {
-        io.WriteLine("입력 값이 올바르지 않습니다.");
+        mvc::WriteColoredLine(io, mvc::Color::Red, "입력 값이 올바르지 않습니다.");
         return true;
     }
 
@@ -76,7 +77,7 @@ bool SampleController::Register(mvc::IConsoleIO& io) {
     Sample sample(id, name, avgTime, yieldRate, stock);
     sampleRepository_.Add(sample);
 
-    io.WriteLine("등록 완료: " + id + " (" + name + ")");
+    mvc::WriteColoredLine(io, mvc::Color::BrightGreen, "등록 완료: " + id + " (" + name + ")");
     return true;
 }
 

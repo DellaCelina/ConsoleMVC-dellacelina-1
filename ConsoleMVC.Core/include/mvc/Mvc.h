@@ -5,6 +5,8 @@
 // building blocks that are not tied to any specific domain.
 
 #include "mvc/Application.h"
+#include "mvc/AsciiArt.h"
+#include "mvc/Color.h"
 #include "mvc/Command.h"
 #include "mvc/ConsoleIO.h"
 #include "mvc/Controller.h"

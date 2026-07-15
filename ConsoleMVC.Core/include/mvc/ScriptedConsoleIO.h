@@ -33,6 +33,16 @@ public:
         return true;
     }
 
+    // Screen clearing/coloring are visual-only concerns with nothing to
+    // assert on in a test transcript, so this double keeps every write
+    // (across every "screen") in one flat, inspectable Output() buffer
+    // instead of actually erasing it.
+    void Clear() override { clearCount_++; }
+    void SetColor(Color) override {}
+    void ResetColor() override {}
+
+    int ClearCount() const { return clearCount_; }
+
     void QueueInput(std::string line) {
         inputs_.push_back(std::move(line));
     }
@@ -48,6 +58,7 @@ public:
 private:
     std::deque<std::string> inputs_;
     std::ostringstream output_;
+    int clearCount_ = 0;
 };
 
 } // namespace mvc

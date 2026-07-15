@@ -14,6 +14,15 @@ std::string ToString(InventoryLevel level) {
     return "UNKNOWN";
 }
 
+mvc::Color ToColor(InventoryLevel level) {
+    switch (level) {
+        case InventoryLevel::Sufficient: return mvc::Color::BrightGreen;
+        case InventoryLevel::Low: return mvc::Color::BrightYellow;
+        case InventoryLevel::Depleted: return mvc::Color::BrightRed;
+    }
+    return mvc::Color::Default;
+}
+
 namespace {
 std::string GenerateOrderId(std::size_t sequence) {
     std::ostringstream oss;

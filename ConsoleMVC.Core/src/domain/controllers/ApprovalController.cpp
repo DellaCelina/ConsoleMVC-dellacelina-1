@@ -1,6 +1,7 @@
 ﻿#include "domain/controllers/ApprovalController.h"
 
 #include "domain/views/OrderListView.h"
+#include "mvc/Color.h"
 #include "mvc/Command.h"
 
 namespace domain::controllers {
@@ -55,7 +56,8 @@ bool ApprovalController::Approve(mvc::IConsoleIO& io) {
     if (!io.ReadLine(orderId)) return false;
 
     auto result = orderService_.ApproveOrder(orderId);
-    io.WriteLine(result.success ? result.message : ("오류: " + result.message));
+    mvc::WriteColoredLine(io, result.success ? mvc::Color::BrightGreen : mvc::Color::Red,
+                          result.success ? result.message : ("오류: " + result.message));
     return true;
 }
 
@@ -65,7 +67,8 @@ bool ApprovalController::Reject(mvc::IConsoleIO& io) {
     if (!io.ReadLine(orderId)) return false;
 
     auto result = orderService_.RejectOrder(orderId);
-    io.WriteLine(result.success ? result.message : ("오류: " + result.message));
+    mvc::WriteColoredLine(io, result.success ? mvc::Color::BrightGreen : mvc::Color::Red,
+                          result.success ? result.message : ("오류: " + result.message));
     return true;
 }
 

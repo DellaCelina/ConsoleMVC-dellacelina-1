@@ -28,7 +28,7 @@ protected:
     std::shared_ptr<controllers::ProductionController> productionController;
     std::shared_ptr<controllers::ShipmentController> shipmentController;
 
-    mvc::ConsoleApplication app{"반도체 시료 생산주문관리 시스템"};
+    mvc::ConsoleApplication app{"S-SEMI", "반도체 시료 생산주문관리 시스템"};
 
     void SetUp() override {
         sampleRepository.Add(Sample("S-003", "SiC 파워기판-6인치", 0.8, 0.92, 30));
@@ -52,17 +52,21 @@ protected:
 };
 
 TEST_F(DemoScenarioTest, FullOrderLifecycleFromReservationToRelease) {
+    // Entries entering/leaving a controller (root menu keys, "0" back) don't
+    // pause; every leaf action (RequiresPause() == true, the default) needs
+    // one "" entry afterward to acknowledge Menu's "press enter" prompt
+    // before the screen redraws.
     mvc::ScriptedConsoleIO io({
         // [2] 시료 주문 -> [1] 시료 예약
-        "2", "1", "S-003", "삼성전자 파운드리", "200", "0",
+        "2", "1", "S-003", "삼성전자 파운드리", "200", "", "0",
         // [3] 주문 승인/거절 -> [1] 목록 -> [2] 승인
-        "3", "1", "2", "ORD-0001", "0",
+        "3", "1", "", "2", "ORD-0001", "", "0",
         // [5] 생산 라인 -> [1] 현황 -> [2] 생산 완료 처리
-        "5", "1", "2", "0",
+        "5", "1", "", "2", "", "0",
         // [6] 출고 처리 -> [1] 목록 -> [2] 출고
-        "6", "1", "2", "ORD-0001", "0",
+        "6", "1", "", "2", "ORD-0001", "", "0",
         // [4] 모니터링 -> [1] 대시보드
-        "4", "1", "0",
+        "4", "1", "", "0",
         // 종료
         "0",
     });
@@ -90,9 +94,9 @@ TEST_F(DemoScenarioTest, FullOrderLifecycleFromReservationToRelease) {
 
 TEST_F(DemoScenarioTest, RejectedOrderNeverReachesShipmentAndIsExcludedFromMonitoring) {
     mvc::ScriptedConsoleIO io({
-        "2", "1", "S-003", "고객B", "5", "0",
-        "3", "3", "ORD-0001", "0", // 주문 거절
-        "4", "1", "0",
+        "2", "1", "S-003", "고객B", "5", "", "0",
+        "3", "3", "ORD-0001", "", "0", // 주문 거절
+        "4", "1", "", "0",
         "0",
     });
 

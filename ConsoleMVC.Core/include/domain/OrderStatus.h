@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include "mvc/Color.h"
+
 #include <string>
 
 namespace domain {
@@ -14,5 +16,9 @@ enum class OrderStatus {
 };
 
 std::string ToString(OrderStatus status);
+
+// Color a status badge is drawn in across every view (order lists,
+// monitoring dashboard, ...) so the same status always reads the same way.
+mvc::Color ToColor(OrderStatus status);
 
 } // namespace domain

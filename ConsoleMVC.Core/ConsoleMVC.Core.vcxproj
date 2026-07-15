@@ -138,6 +138,8 @@
     <ClInclude Include="include\domain\views\ProductionLineView.h" />
     <ClInclude Include="include\domain\views\SampleListView.h" />
     <ClInclude Include="include\mvc\Application.h" />
+    <ClInclude Include="include\mvc\AsciiArt.h" />
+    <ClInclude Include="include\mvc\Color.h" />
     <ClInclude Include="include\mvc\Command.h" />
     <ClInclude Include="include\mvc\ConsoleIO.h" />
     <ClInclude Include="include\mvc\Controller.h" />
@@ -159,6 +161,7 @@
     <ClCompile Include="src\domain\controllers\ProductionController.cpp" />
     <ClCompile Include="src\domain\controllers\SampleController.cpp" />
     <ClCompile Include="src\domain\controllers\ShipmentController.cpp" />
+    <ClCompile Include="src\mvc\AsciiArt.cpp" />
     <ClCompile Include="src\mvc\ConsoleIO.cpp" />
     <ClCompile Include="src\mvc\Menu.cpp" />
   </ItemGroup>
