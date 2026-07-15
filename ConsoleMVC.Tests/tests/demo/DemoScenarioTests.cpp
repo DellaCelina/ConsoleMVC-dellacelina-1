@@ -1,4 +1,4 @@
-// End-to-end demo scenario: drives the exact console flow described in the
+﻿// End-to-end demo scenario: drives the exact console flow described in the
 // "반도체 시료 생산주문관리 시스템" spec (주문 접수 -> 승인(재고 부족) ->
 // 생산 -> 출고 -> 모니터링) through the real Application/Controller/View
 // stack, using ScriptedConsoleIO instead of a real terminal. This is meant

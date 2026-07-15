@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // Umbrella header for the general-purpose console MVC framework.
 // Include this single header to get Model/View/Controller/Application

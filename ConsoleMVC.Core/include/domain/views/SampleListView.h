@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "domain/Sample.h"
 #include "mvc/View.h"

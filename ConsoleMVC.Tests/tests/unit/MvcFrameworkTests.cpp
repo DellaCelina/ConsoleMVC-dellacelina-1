@@ -1,4 +1,4 @@
-#include "mvc/Command.h"
+﻿#include "mvc/Command.h"
 #include "mvc/Menu.h"
 #include "mvc/ScriptedConsoleIO.h"
 

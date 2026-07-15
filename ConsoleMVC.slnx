@@ -1,9 +1,9 @@
-<Solution>
+﻿<Solution>
   <Configurations>
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ConsoleMVC.Core/ConsoleMVC.Core.vcxproj" />
-  <Project Path="ConsoleMVC/ConsoleMVC.vcxproj" />
-  <Project Path="ConsoleMVC.Tests/ConsoleMVC.Tests.vcxproj" />
+  <Project Path="ConsoleMVC.Core/ConsoleMVC.Core.vcxproj" Id="98f57166-9b0d-41f1-9753-971bc38b0115" />
+  <Project Path="ConsoleMVC/ConsoleMVC.vcxproj" Id="ff04fbc6-e277-4c08-b039-1a271daa85e7" />
+  <Project Path="ConsoleMVC.Tests/ConsoleMVC.Tests.vcxproj" Id="884440e1-16da-4bad-86c3-ffdece966236" />
 </Solution>
