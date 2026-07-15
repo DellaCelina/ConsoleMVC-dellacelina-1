@@ -19,8 +19,17 @@ public:
 };
 
 // Real console implementation backed by std::cin / std::cout.
+//
+// Source files in this project are UTF-8. On Windows, the console itself
+// still defaults to the system ANSI code page (e.g. CP949 on Korean
+// Windows) unless told otherwise, which corrupts any non-ASCII text this
+// class writes/reads even though the bytes themselves are correct UTF-8.
+// The constructor switches the console's input/output code pages to UTF-8
+// (CP_UTF8) so what the terminal displays matches what the source encodes.
 class ConsoleIO final : public IConsoleIO {
 public:
+    ConsoleIO();
+
     void Write(const std::string& text) override;
     void WriteLine(const std::string& text = "") override;
     bool ReadLine(std::string& out) override;
